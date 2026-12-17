@@ -1,19 +1,28 @@
 {
-  "name": "doctoronclick-mern",
+  "name": "doctoronclick-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Doctor On Click - MERN Stack (MongoDB, Express, React, Node.js)",
+  "type": "module",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
-    "dev": "concurrently -n API,WEB -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "start": "npm --prefix server start",
-    "seed": "npm --prefix server run seed",
-    "test": "npm --prefix server test"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.12.1",
+    "morgan": "^1.10.0"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "mongodb-memory-server": "^10.1.4",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
   }
 }
